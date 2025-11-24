@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Campaign performance"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "41b2c15e-7609-43a9-8b37-39494f80020a"
+  }
+}

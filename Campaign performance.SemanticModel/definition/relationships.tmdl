@@ -1,0 +1,30 @@
+relationship 9e92f5d5-b7c8-4702-87ff-8e7892bbfd49
+	joinOnDateBehavior: datePartOnly
+	fromColumn: alpha_standard_combined_yt.event_date
+	toColumn: LocalDateTable_9f8d7c2b-a446-4ce8-977e-27a7d732b245.Date
+
+relationship b54b50db-578c-4c9a-b069-6e0f307ec0bf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: alpha_standard_combined.insertion_timestamp
+	toColumn: LocalDateTable_9cbf13a1-34a6-40ca-bc92-3e3e689e37e6.Date
+
+relationship 82c86e6c-c44b-44d6-b289-7846569a0c40
+	joinOnDateBehavior: datePartOnly
+	fromColumn: alpha_standard_combined.event_date
+	toColumn: LocalDateTable_1995f30f-a2dd-4c2b-a032-2568b5d3e4e8.Date
+
+relationship 9d989972-77ec-434d-ad2c-a21aa600e76b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: alpha_mde_age_gender.event_date
+	toColumn: LocalDateTable_3ff5f7ca-032f-4a9a-acf6-d57f1748d2d2.Date
+
+relationship b6e7fce5-6918-4a5f-aab7-3eb8e6eb5bfa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: alpha_mde_age_gender.insertion_timestamp
+	toColumn: LocalDateTable_33369da3-0e4c-4afd-b395-f0f2ef50e719.Date
+
+relationship ec782d51-40c2-4b67-8424-910c775ef5cd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: alpha_mde_age_gender.release_date
+	toColumn: LocalDateTable_9230e491-c44d-42e2-86c8-8e361aed2a87.Date
+

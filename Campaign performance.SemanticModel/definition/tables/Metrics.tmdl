@@ -1,0 +1,48 @@
+table Metrics
+	lineageTag: e9f8ca9b-7d1a-472b-a81d-24de5ca3ccd3
+
+	measure CPM = DIVIDE(SUM('alpha_standard_combined'[spend]), SUM('alpha_standard_combined'[impressions])) * 1000
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 3e9e6782-3e71-48dd-ae3f-2eab4f285ca9
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure CVCPM = DIVIDE(SUM('alpha_standard_combined'[spend]), SUM('alpha_standard_combined'[video_completions])) * 1000
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 3a47eade-8211-492f-b31c-8e0b1163d84b
+
+	measure VTR = DIVIDE(SUM('alpha_standard_combined'[video_completions]), SUM('alpha_standard_combined'[impressions]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: dbae88bd-4e75-431c-9f96-b956c1f30c2c
+
+	measure CTR = DIVIDE(SUM('alpha_standard_combined'[clicks]), SUM('alpha_standard_combined'[impressions]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f2ded294-4c8a-4a7d-87d3-d33b9dc64519
+
+	measure CPC = DIVIDE(SUM('alpha_standard_combined'[spend]), SUM('alpha_standard_combined'[clicks]))
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: cd59cdea-05bc-4c81-a3e5-c4b73b16425d
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-US"}
+
+	measure video_completion_rate = DIVIDE(SUM('alpha_standard_combined'[video_completions]), SUM('alpha_standard_combined'[impressions]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6cff8687-f1e4-4b0e-99f2-70214c7f011f
+
+	column Column
+		formatString: 0
+		lineageTag: f33f0d0f-2cd0-4e34-90be-82a53fa7a7b8
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Metrics = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = fbfa2f1abccd47ecb960c8a6db9b552c
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

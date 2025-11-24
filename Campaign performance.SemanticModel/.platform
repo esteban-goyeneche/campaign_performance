@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Campaign performance"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "66e5583f-0bb4-4887-9dd1-85af43d6a5dd"
+  }
+}

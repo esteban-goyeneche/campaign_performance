@@ -1,0 +1,1800 @@
+table alpha_standard_combined_yt
+	lineageTag: 934a8505-bbd3-42b4-846a-98978056654e
+
+	measure CPM2 = DIVIDE(SUM('alpha_standard_combined_yt'[spend]), SUM('alpha_standard_combined_yt'[impressions])) * 1000
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a5cdb9dc-a0cd-4cfe-9c4e-8fc572f40ea3
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MathematicalAddition"
+				}
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure CTR2 = DIVIDE(SUM('alpha_standard_combined_yt'[clicks]), SUM('alpha_standard_combined_yt'[impressions]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: bf193636-a603-466d-afec-0c301f4b824e
+
+	measure CPC2 = DIVIDE(SUM('alpha_standard_combined_yt'[spend]), SUM('alpha_standard_combined_yt'[clicks]))
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 54d54adc-a511-4705-860e-8edf13043a0d
+
+	measure video_completion_rate2 = DIVIDE(SUM('alpha_standard_combined_yt'[video_completions]), SUM('alpha_standard_combined_yt'[impressions]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: bdd9693d-2428-4c3d-832e-00362764d787
+
+	measure MostrarTopN
+		lineageTag: e4fac995-ae6e-4438-8457-9adac4660b48
+
+	column platform
+		dataType: string
+		lineageTag: 662fa43a-c8b6-4ff9-b12f-6b2b9bf164d2
+		summarizeBy: none
+		sourceColumn: platform
+
+		annotation SummarizationSetBy = Automatic
+
+	column insertion_timestamp
+		dataType: string
+		lineageTag: e57ca38f-3b44-4f7a-be8d-84006ed8bc96
+		summarizeBy: none
+		sourceColumn: insertion_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_advertiser_name
+		dataType: string
+		lineageTag: abb8e420-a2d9-41d7-b68b-1b28eac392b9
+		summarizeBy: none
+		sourceColumn: source_advertiser_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_campaign_name
+		dataType: string
+		lineageTag: 78f30345-451d-49ea-b7be-4210f04df583
+		summarizeBy: none
+		sourceColumn: source_campaign_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_conversion_name
+		dataType: string
+		lineageTag: e081a8c7-ce49-4b12-a4bb-7051548016ee
+		summarizeBy: none
+		sourceColumn: source_conversion_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_creative_name
+		dataType: string
+		lineageTag: 950b4707-28eb-4bcd-a139-7e769b5f1dc0
+		summarizeBy: none
+		sourceColumn: source_creative_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_media_buy_name
+		dataType: string
+		lineageTag: 733470b2-2afd-4854-9775-f23de0a158f6
+		summarizeBy: none
+		sourceColumn: source_media_buy_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_site_name
+		dataType: string
+		lineageTag: 1a329d6e-2cb8-47f5-8655-3eefffc6b2b9
+		summarizeBy: none
+		sourceColumn: source_site_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_advertiser_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7561a618-6a1f-4aea-980b-560da27d4e32
+		summarizeBy: sum
+		sourceColumn: source_advertiser_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_campaign_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 15d8749d-9b00-4da5-9ebf-d8adfbaa6f49
+		summarizeBy: sum
+		sourceColumn: source_campaign_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_media_buy_id
+		dataType: string
+		lineageTag: 8d1d4319-f3fb-4043-8d08-2ff0765cee19
+		summarizeBy: none
+		sourceColumn: source_media_buy_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_creative_id
+		dataType: string
+		lineageTag: e2d29366-e563-4caa-8f38-238957e2da60
+		summarizeBy: none
+		sourceColumn: source_creative_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_video_id
+		dataType: string
+		lineageTag: 62a9b0a1-de69-4a0d-8b66-ae76d73b7bfb
+		summarizeBy: none
+		sourceColumn: source_video_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_site_id
+		dataType: string
+		lineageTag: 4fd73320-1178-4209-8b55-96b2b14cf244
+		summarizeBy: none
+		sourceColumn: source_site_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_device_id
+		dataType: string
+		lineageTag: 519900d0-a0c8-4fd1-a063-02df4244f988
+		summarizeBy: none
+		sourceColumn: source_device_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_currency
+		dataType: string
+		lineageTag: b8c2d14e-d381-4010-846c-346ec4dc9d54
+		summarizeBy: none
+		sourceColumn: source_currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_exchange_id
+		dataType: string
+		lineageTag: 2c814ab1-d4e6-4731-8590-8be270bb702a
+		summarizeBy: none
+		sourceColumn: source_exchange_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_platform_attributes_id
+		dataType: string
+		lineageTag: d905f958-8654-40f8-92a8-df06e1ef8c8d
+		summarizeBy: none
+		sourceColumn: source_platform_attributes_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_platform_id
+		dataType: string
+		lineageTag: 856302db-3004-4629-86f2-f996afc49d2c
+		summarizeBy: none
+		sourceColumn: source_platform_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_campaign_type
+		dataType: string
+		lineageTag: 4ddc6f57-9b5b-4a6a-bec0-0a4de140f05c
+		summarizeBy: none
+		sourceColumn: source_campaign_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_campaign_budget
+		dataType: string
+		lineageTag: 88d5eb0c-63ad-46ea-b70e-b4f4f48b33f6
+		summarizeBy: none
+		sourceColumn: source_campaign_budget
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_conversion_category
+		dataType: string
+		lineageTag: 8cbee92f-df3c-481a-85a6-17f0b5153584
+		summarizeBy: none
+		sourceColumn: source_conversion_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_creative_text_uri
+		dataType: string
+		lineageTag: e7226480-77b8-4b5b-8781-bb4e13ee796b
+		summarizeBy: none
+		sourceColumn: source_creative_text_uri
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_creative_format
+		dataType: string
+		lineageTag: 68e09229-4d48-4c12-8a72-b8307186da7d
+		summarizeBy: none
+		sourceColumn: source_creative_format
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_creative_object_type
+		dataType: string
+		lineageTag: 86ec5d82-3ffd-45c9-99f0-fc108ecc3259
+		summarizeBy: none
+		sourceColumn: source_creative_object_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_creative_concept
+		dataType: string
+		lineageTag: 9056344c-a9d8-4dee-b283-6a54a95bfeb7
+		summarizeBy: none
+		sourceColumn: source_creative_concept
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_device_category
+		dataType: string
+		lineageTag: b7814659-9490-4427-8d7c-263ed693e590
+		summarizeBy: none
+		sourceColumn: source_device_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_media_buy_type
+		dataType: string
+		lineageTag: 4f64cbcc-b896-459d-9b1e-ec2f61b1f327
+		summarizeBy: none
+		sourceColumn: source_media_buy_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_media_buy_format
+		dataType: string
+		lineageTag: 840c9c76-45f8-4903-986d-06e612c284ac
+		summarizeBy: none
+		sourceColumn: source_media_buy_format
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_media_buy_cost_model
+		dataType: string
+		lineageTag: b4430178-f039-4082-81cf-ac98decdf880
+		summarizeBy: none
+		sourceColumn: source_media_buy_cost_model
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_media_buy_budget
+		dataType: string
+		lineageTag: 098532ab-c889-48f2-8dae-ed1ed60f2200
+		summarizeBy: none
+		sourceColumn: source_media_buy_budget
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_medium
+		dataType: string
+		lineageTag: 62d6256e-993c-4cdb-a69d-1010b1126f0e
+		summarizeBy: none
+		sourceColumn: source_medium
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_publisher_platform
+		dataType: string
+		lineageTag: d04f0ea3-56d8-429c-84be-fbe9ffdcbc75
+		summarizeBy: none
+		sourceColumn: source_publisher_platform
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_device_platform
+		dataType: string
+		lineageTag: 27150804-5835-46d0-bfaf-454898a1e5ab
+		summarizeBy: none
+		sourceColumn: source_device_platform
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_platform_position
+		dataType: string
+		lineageTag: 6af97e9e-a644-4a06-a501-c610326a6c0f
+		summarizeBy: none
+		sourceColumn: source_platform_position
+
+		annotation SummarizationSetBy = Automatic
+
+	column table_source
+		dataType: string
+		lineageTag: ab84f78f-54d1-4950-9ea7-b697a009fe53
+		summarizeBy: none
+		sourceColumn: table_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column audience_grouping__aug
+		dataType: string
+		lineageTag: a490f136-8b5a-4923-893d-de2b8682f2a8
+		summarizeBy: none
+		sourceColumn: audience_grouping__aug
+
+		annotation SummarizationSetBy = Automatic
+
+	column social_platform__spl
+		dataType: string
+		lineageTag: 08cb5bb9-3a33-4b1e-8589-18e1f904b90a
+		summarizeBy: none
+		sourceColumn: social_platform__spl
+
+		annotation SummarizationSetBy = Automatic
+
+	column imdb_id
+		dataType: string
+		lineageTag: b6942e1f-a9a3-4c48-b93b-efd402b395a1
+		summarizeBy: none
+		sourceColumn: imdb_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_code
+		dataType: string
+		lineageTag: 096c0f7f-1cc4-401f-87fb-2ad6a51d6b82
+		summarizeBy: none
+		sourceColumn: country_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_phase__cam
+		dataType: string
+		lineageTag: 13526f1f-fd5a-4eda-afda-5f0ed7ff5a1a
+		summarizeBy: none
+		sourceColumn: sub_phase__cam
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_product__fds
+		dataType: string
+		lineageTag: 81de779e-0e6d-4a6f-afe5-54b2f3a7d4ad
+		summarizeBy: none
+		sourceColumn: client_product__fds
+
+		annotation SummarizationSetBy = Automatic
+
+	column comms_objective__fds
+		dataType: string
+		lineageTag: 9f49aa32-5a5b-4adb-9493-8210a57fef0d
+		summarizeBy: none
+		sourceColumn: comms_objective__fds
+
+		annotation SummarizationSetBy = Automatic
+
+	column buy_type__fds
+		dataType: string
+		lineageTag: f8b0ab5c-5299-4b30-a882-3906c01b31b4
+		summarizeBy: none
+		sourceColumn: buy_type__fds
+
+		annotation SummarizationSetBy = Automatic
+
+	column ad_type__adt
+		dataType: string
+		lineageTag: 4fc1c3d5-0707-4739-bd74-72b57206d2eb
+		summarizeBy: none
+		sourceColumn: ad_type__adt
+
+		annotation SummarizationSetBy = Automatic
+
+	column targeting_type__tar
+		dataType: string
+		lineageTag: bbd7c82b-aaaf-40af-9239-ca2da64aa4fb
+		summarizeBy: none
+		sourceColumn: targeting_type__tar
+
+		annotation SummarizationSetBy = Automatic
+
+	column inventory_source__dsc
+		dataType: string
+		lineageTag: a2280935-8d05-4846-ae26-7a4594e66b78
+		summarizeBy: none
+		sourceColumn: inventory_source__dsc
+
+		annotation SummarizationSetBy = Automatic
+
+	column video_length__dur
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e75434d-528f-44f6-a799-57c2bf84a244
+		summarizeBy: sum
+		sourceColumn: video_length__dur
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_size__siz
+		dataType: string
+		lineageTag: ddea821b-edb0-4ab7-bae3-a92c7d7c3f48
+		summarizeBy: none
+		sourceColumn: asset_size__siz
+
+		annotation SummarizationSetBy = Automatic
+
+	column destination__des
+		dataType: string
+		lineageTag: bb1ce106-f627-4e7a-979e-ac906274ebab
+		summarizeBy: none
+		sourceColumn: destination__des
+
+		annotation SummarizationSetBy = Automatic
+
+	column phase__win
+		dataType: string
+		lineageTag: 1b0fe2d4-4900-44a3-8adc-77305048e4db
+		summarizeBy: none
+		sourceColumn: phase__win
+
+		annotation SummarizationSetBy = Automatic
+
+	column targeting_class__tcl
+		dataType: string
+		lineageTag: d0b0250e-46b8-4e02-b815-73fd31562860
+		summarizeBy: none
+		sourceColumn: targeting_class__tcl
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_name__stn
+		dataType: string
+		lineageTag: c3020fe8-7c9f-4f3f-9935-d89ced9c9a1b
+		summarizeBy: none
+		sourceColumn: site_name__stn
+
+		annotation SummarizationSetBy = Automatic
+
+	column optimisation_type__opt
+		dataType: string
+		lineageTag: 9faa5b27-9054-4c0a-9119-b1c14124edc7
+		summarizeBy: none
+		sourceColumn: optimisation_type__opt
+
+		annotation SummarizationSetBy = Automatic
+
+	column audience_description__trn
+		dataType: string
+		lineageTag: 6de011c4-ce13-40e0-9b69-ff506e60afde
+		summarizeBy: none
+		sourceColumn: audience_description__trn
+
+		annotation SummarizationSetBy = Automatic
+
+	column creative_type__crt
+		dataType: string
+		lineageTag: 96714bbb-d2b7-4b1b-b9fa-c7a3af830c17
+		summarizeBy: none
+		sourceColumn: creative_type__crt
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_method__cmd
+		dataType: string
+		lineageTag: 8ad271cf-01bb-4268-ae1c-523bfcba913b
+		summarizeBy: none
+		sourceColumn: cost_method__cmd
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_demo__dem
+		dataType: string
+		lineageTag: aabe92d9-967d-4c7f-a5cc-5386ca64bdbd
+		summarizeBy: none
+		sourceColumn: age_demo__dem
+
+		annotation SummarizationSetBy = Automatic
+
+	column creative_name__crn
+		dataType: string
+		lineageTag: 24b0c837-a525-4d8a-aacd-3bc8b7f985b4
+		summarizeBy: none
+		sourceColumn: creative_name__crn
+
+		annotation SummarizationSetBy = Automatic
+
+	column unique_identifier_key
+		dataType: string
+		lineageTag: 20ffd144-9e4b-44fc-a32a-9ebb6f19bfb8
+		summarizeBy: none
+		sourceColumn: unique_identifier_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column ad_identifier_join_key
+		dataType: string
+		lineageTag: ea48dfeb-c0f4-4a3a-9a90-52b85566ca90
+		summarizeBy: none
+		sourceColumn: ad_identifier_join_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_direct_buy
+		dataType: string
+		lineageTag: b2a35d9a-44d4-4181-8085-e74e56bdf1c4
+		summarizeBy: none
+		sourceColumn: is_direct_buy
+
+		annotation SummarizationSetBy = Automatic
+
+	column title_name
+		dataType: string
+		lineageTag: 35b59c8a-399c-4caf-8794-71f99757a9f6
+		summarizeBy: none
+		sourceColumn: title_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column magic_genre_1_mde
+		dataType: string
+		lineageTag: 9aea1671-18f9-41a9-b52e-c76a1cb4d2ff
+		summarizeBy: none
+		sourceColumn: magic_genre_1_mde
+
+		annotation SummarizationSetBy = Automatic
+
+	column imdb_genre_1_mde
+		dataType: string
+		lineageTag: fa81a488-949c-43cd-ba0f-4207c6634325
+		summarizeBy: none
+		sourceColumn: imdb_genre_1_mde
+
+		annotation SummarizationSetBy = Automatic
+
+	column imdb_genre_2_mde
+		dataType: string
+		lineageTag: 5941548b-3853-4c38-822e-e82f38b9dd8d
+		summarizeBy: none
+		sourceColumn: imdb_genre_2_mde
+
+		annotation SummarizationSetBy = Automatic
+
+	column platform_cleaned
+		dataType: string
+		lineageTag: cb1b1034-03b4-4f1f-a8d5-913807b93bbd
+		summarizeBy: none
+		sourceColumn: platform_cleaned
+
+		annotation SummarizationSetBy = Automatic
+
+	column platform_consumer_cleaned
+		dataType: string
+		lineageTag: 3d9fa575-f994-42de-853c-9faaf2e03eb5
+		summarizeBy: none
+		sourceColumn: platform_consumer_cleaned
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3906f3b5-914d-44a9-bb23-67b964efb414
+		summarizeBy: none
+		sourceColumn: event_date
+
+		variation Variación
+			isDefault
+			relationship: 9e92f5d5-b7c8-4702-87ff-8e7892bbfd49
+			defaultHierarchy: LocalDateTable_9f8d7c2b-a446-4ce8-977e-27a7d732b245.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column impressions
+		dataType: int64
+		formatString: #,0
+		lineageTag: 41983e85-4d00-410a-a7b0-d24ae76ae815
+		summarizeBy: none
+		sourceColumn: impressions
+
+		annotation SummarizationSetBy = User
+
+	column impressions_viewable
+		dataType: string
+		lineageTag: 3bfb8e35-6116-49e8-b1c9-467400482a84
+		summarizeBy: none
+		sourceColumn: impressions_viewable
+
+		annotation SummarizationSetBy = Automatic
+
+	column impressions_measurable
+		dataType: string
+		lineageTag: 23732f50-edf0-4ef2-ac6f-991f942a78dc
+		summarizeBy: none
+		sourceColumn: impressions_measurable
+
+		annotation SummarizationSetBy = Automatic
+
+	column impressions_analyzed
+		dataType: string
+		lineageTag: 4cc33db3-199c-4fb0-9e8c-d6a8afd8deaa
+		summarizeBy: none
+		sourceColumn: impressions_analyzed
+
+		annotation SummarizationSetBy = Automatic
+
+	column frequency
+		dataType: string
+		lineageTag: 57959a9d-5484-4932-adf7-6ec6401e958d
+		summarizeBy: none
+		sourceColumn: frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column earned_impressions
+		dataType: string
+		lineageTag: 38a89056-fd55-4ed5-bb66-afaa99cdb55b
+		summarizeBy: none
+		sourceColumn: earned_impressions
+
+		annotation SummarizationSetBy = Automatic
+
+	column qualified_impressions
+		dataType: string
+		lineageTag: 8a4f698f-b3ff-4458-98fa-f9bca76f0b2f
+		summarizeBy: none
+		sourceColumn: qualified_impressions
+
+		annotation SummarizationSetBy = Automatic
+
+	column clicks
+		dataType: int64
+		formatString: #,0
+		lineageTag: ad7f5c03-15a1-4e51-9b09-bff0fe6a223b
+		summarizeBy: none
+		sourceColumn: clicks
+
+		annotation SummarizationSetBy = User
+
+	column inline_link_clicks
+		dataType: string
+		lineageTag: bcd9e235-c800-4230-8e40-3b26fb164a6e
+		summarizeBy: none
+		sourceColumn: inline_link_clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column outbound_clicks
+		dataType: string
+		lineageTag: acd6d7cd-4d34-4ce9-ae17-81f1bda4ec35
+		summarizeBy: none
+		sourceColumn: outbound_clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column display_time
+		dataType: string
+		lineageTag: 8db2ebb9-2b95-4376-b27e-b6bbc8cd5ec5
+		summarizeBy: none
+		sourceColumn: display_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column app_installs
+		dataType: string
+		lineageTag: 73daa01c-0ec6-4103-8d80-716216d0c884
+		summarizeBy: none
+		sourceColumn: app_installs
+
+		annotation SummarizationSetBy = Automatic
+
+	column paid_saves
+		dataType: string
+		lineageTag: a5e1231f-2b05-4cff-b7c9-1b9c570fc11d
+		summarizeBy: none
+		sourceColumn: paid_saves
+
+		annotation SummarizationSetBy = Automatic
+
+	column earned_saves
+		dataType: string
+		lineageTag: d1def149-c155-428f-8026-0aa13cd2f521
+		summarizeBy: none
+		sourceColumn: earned_saves
+
+		annotation SummarizationSetBy = Automatic
+
+	column earned_clicks
+		dataType: string
+		lineageTag: 0090296e-be3b-4303-8784-874079a3ee13
+		summarizeBy: none
+		sourceColumn: earned_clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column url_clicks
+		dataType: string
+		lineageTag: 4f11061e-5643-48bb-9bcb-cb98f2d6945e
+		summarizeBy: none
+		sourceColumn: url_clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column app_clicks
+		dataType: string
+		lineageTag: c247eb41-86bf-42c8-af5b-41acbc357489
+		summarizeBy: none
+		sourceColumn: app_clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column engagements
+		dataType: int64
+		formatString: 0
+		lineageTag: 76a8e015-99cd-4cb6-b3df-1ac3bd793c06
+		summarizeBy: sum
+		sourceColumn: engagements
+
+		annotation SummarizationSetBy = Automatic
+
+	column billed_engagements
+		dataType: string
+		lineageTag: 19798028-4ae3-46e6-a15b-221930a53bdb
+		summarizeBy: none
+		sourceColumn: billed_engagements
+
+		annotation SummarizationSetBy = Automatic
+
+	column media_engagements
+		dataType: string
+		lineageTag: b9d04d92-9091-4de2-aac3-351920d982c1
+		summarizeBy: none
+		sourceColumn: media_engagements
+
+		annotation SummarizationSetBy = Automatic
+
+	column card_engagements
+		dataType: string
+		lineageTag: fd02fc1a-d9ac-46f0-aadd-f2ed63c98406
+		summarizeBy: none
+		sourceColumn: card_engagements
+
+		annotation SummarizationSetBy = Automatic
+
+	column engagements_viral
+		dataType: string
+		lineageTag: e5aa1390-6402-44b5-8c60-64d57c210762
+		summarizeBy: none
+		sourceColumn: engagements_viral
+
+		annotation SummarizationSetBy = Automatic
+
+	column redeems
+		dataType: string
+		lineageTag: 85cf4b94-79ae-44ec-8244-cb32a0615231
+		summarizeBy: none
+		sourceColumn: redeems
+
+		annotation SummarizationSetBy = Automatic
+
+	column registrations
+		dataType: string
+		lineageTag: 2fc21ff8-a9f3-4b27-baa3-4f2fc6bf0e43
+		summarizeBy: none
+		sourceColumn: registrations
+
+		annotation SummarizationSetBy = Automatic
+
+	column add_to_cart_shared_items
+		dataType: string
+		lineageTag: e9966a18-e2a7-4f4a-8f16-45f64116a53a
+		summarizeBy: none
+		sourceColumn: add_to_cart_shared_items
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_shared_items
+		dataType: string
+		lineageTag: 3725cf78-128c-4817-b5d6-7a505e593c1e
+		summarizeBy: none
+		sourceColumn: purchase_shared_items
+
+		annotation SummarizationSetBy = Automatic
+
+	column view_content_shared_items
+		dataType: string
+		lineageTag: eff4925d-ef43-4704-ad7d-9b19c4c49444
+		summarizeBy: none
+		sourceColumn: view_content_shared_items
+
+		annotation SummarizationSetBy = Automatic
+
+	column impressions_booked
+		dataType: string
+		lineageTag: 0ac377d3-827c-433c-867a-7b6274ba6842
+		summarizeBy: none
+		sourceColumn: impressions_booked
+
+		annotation SummarizationSetBy = Automatic
+
+	column clicks_booked
+		dataType: string
+		lineageTag: ef779129-73bd-4178-83fa-a107a590ce8d
+		summarizeBy: none
+		sourceColumn: clicks_booked
+
+		annotation SummarizationSetBy = Automatic
+
+	column costs_booked
+		dataType: string
+		lineageTag: c97b3925-c831-4d74-b5a7-9123a77afbcb
+		summarizeBy: none
+		sourceColumn: costs_booked
+
+		annotation SummarizationSetBy = Automatic
+
+	column impressions_viewable_booked
+		dataType: string
+		lineageTag: 54f5678e-7330-4a6e-acf8-58b21263553e
+		summarizeBy: none
+		sourceColumn: impressions_viewable_booked
+
+		annotation SummarizationSetBy = Automatic
+
+	column video_completions_25_perc
+		dataType: int64
+		formatString: 0
+		lineageTag: 0373ace9-76e4-4865-b33c-68b80d8a6987
+		summarizeBy: sum
+		sourceColumn: video_completions_25_perc
+
+		annotation SummarizationSetBy = Automatic
+
+	column video_completions_50_perc
+		dataType: int64
+		formatString: 0
+		lineageTag: 8365d0d9-6641-4d10-8a1e-e403200c63cb
+		summarizeBy: sum
+		sourceColumn: video_completions_50_perc
+
+		annotation SummarizationSetBy = Automatic
+
+	column video_completions_75_perc
+		dataType: int64
+		formatString: #,0
+		lineageTag: 38d83c46-8abc-485c-9fc1-aba6bfdf2c5d
+		summarizeBy: sum
+		sourceColumn: video_completions_75_perc
+
+		annotation SummarizationSetBy = Automatic
+
+	column video_completions
+		dataType: int64
+		formatString: 0
+		lineageTag: d5095daf-31e3-4d8d-bfc5-2fe59ec409b4
+		summarizeBy: none
+		sourceColumn: video_completions
+
+		annotation SummarizationSetBy = User
+
+	column video_views
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c5522cd-95fb-4c2a-a867-cd924b1d3ebb
+		summarizeBy: sum
+		sourceColumn: video_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column video_views_2_seconds
+		dataType: string
+		lineageTag: a021ceff-8189-4ee5-b577-fd75c6abeb30
+		summarizeBy: none
+		sourceColumn: video_views_2_seconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column video_views_6_seconds
+		dataType: string
+		lineageTag: 5b6966ad-1143-4c9d-a6a2-67dc910b879d
+		summarizeBy: none
+		sourceColumn: video_views_6_seconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column video_starts
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e1380c9-c235-4fce-a312-37ab907c7007
+		summarizeBy: sum
+		sourceColumn: video_starts
+
+		annotation SummarizationSetBy = Automatic
+
+	column video_pauses
+		dataType: string
+		lineageTag: ac1c86e5-7aa0-46e7-862f-847c27b801e3
+		summarizeBy: none
+		sourceColumn: video_pauses
+
+		annotation SummarizationSetBy = Automatic
+
+	column video_mutes
+		dataType: string
+		lineageTag: 2b3189db-3c4a-4ecb-9d29-9d737465c351
+		summarizeBy: none
+		sourceColumn: video_mutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column video_unmutes
+		dataType: string
+		lineageTag: 0c90062c-d476-4e88-9f0f-b922afe73d5d
+		summarizeBy: none
+		sourceColumn: video_unmutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column average_video_duration
+		dataType: string
+		lineageTag: 8642d417-c7db-4512-a5ee-99f9c6186a3c
+		summarizeBy: none
+		sourceColumn: average_video_duration
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_screen_video_plays
+		dataType: string
+		lineageTag: 52d4278a-b75b-4ca6-8167-b07ad0e19fa5
+		summarizeBy: none
+		sourceColumn: full_screen_video_plays
+
+		annotation SummarizationSetBy = Automatic
+
+	column video_thruplay
+		dataType: int64
+		formatString: 0
+		lineageTag: e49b33ad-aab1-4901-b53d-f64e876da657
+		summarizeBy: sum
+		sourceColumn: video_thruplay
+
+		annotation SummarizationSetBy = Automatic
+
+	column social_follows
+		dataType: string
+		lineageTag: 493981e1-611b-419d-ac8f-e61b2af6581e
+		summarizeBy: none
+		sourceColumn: social_follows
+
+		annotation SummarizationSetBy = Automatic
+
+	column social_post_comments
+		dataType: string
+		lineageTag: 5764cf37-bcd4-4827-b7c7-f87e263bb695
+		summarizeBy: none
+		sourceColumn: social_post_comments
+
+		annotation SummarizationSetBy = Automatic
+
+	column social_post_likes
+		dataType: string
+		lineageTag: 0ae9af83-1d95-4d23-ac34-0f9efd88990c
+		summarizeBy: none
+		sourceColumn: social_post_likes
+
+		annotation SummarizationSetBy = Automatic
+
+	column social_post_shares
+		dataType: string
+		lineageTag: 192b8ef8-ee01-4f0b-8fde-7313cb702b02
+		summarizeBy: none
+		sourceColumn: social_post_shares
+
+		annotation SummarizationSetBy = Automatic
+
+	column spend
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: b0eaa7be-b39a-44ab-bfd6-bd76c95ae88c
+		summarizeBy: none
+		sourceColumn: spend
+
+		annotation SummarizationSetBy = User
+
+	column revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: a3ef5b50-4ef7-4f64-b380-46b012cd12d5
+		summarizeBy: sum
+		sourceColumn: revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column conversions
+		dataType: int64
+		formatString: 0
+		lineageTag: a26635e9-dbc2-45ff-baf6-dba61d10d5e7
+		summarizeBy: sum
+		sourceColumn: conversions
+
+		annotation SummarizationSetBy = Automatic
+
+	column conversions_value
+		dataType: int64
+		formatString: 0
+		lineageTag: ddb062ed-5b67-4440-9d8c-36df2674e1b8
+		summarizeBy: sum
+		sourceColumn: conversions_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchases
+		dataType: string
+		lineageTag: 8339c524-02bb-4cfc-98be-85cfd008c003
+		summarizeBy: none
+		sourceColumn: purchases
+
+		annotation SummarizationSetBy = Automatic
+
+	column cv_purchased
+		dataType: string
+		lineageTag: e9bb38ce-cb75-4b64-ac94-d7b840404cb1
+		summarizeBy: none
+		sourceColumn: cv_purchased
+
+		annotation SummarizationSetBy = Automatic
+
+	column conversion_id
+		dataType: string
+		lineageTag: fd4378fe-6551-4ffc-94a1-22605a09b10d
+		summarizeBy: none
+		sourceColumn: conversion_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column all_conversions
+		dataType: int64
+		formatString: 0
+		lineageTag: e2210aa4-9dae-4dc7-9e55-856f8f603bdc
+		summarizeBy: sum
+		sourceColumn: all_conversions
+
+		annotation SummarizationSetBy = Automatic
+
+	column all_conversions_value
+		dataType: int64
+		formatString: 0
+		lineageTag: 88268b06-61be-4d46-a5a9-069b26ff33a7
+		summarizeBy: sum
+		sourceColumn: all_conversions_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column cross_device_conversions
+		dataType: int64
+		formatString: 0
+		lineageTag: 8134971c-c549-41a0-bd4c-1d7c80f4d68f
+		summarizeBy: sum
+		sourceColumn: cross_device_conversions
+
+		annotation SummarizationSetBy = Automatic
+
+	column cross_device_conversions_value
+		dataType: string
+		lineageTag: c634c109-2c6c-4f97-b498-05c1ff13bf34
+		summarizeBy: none
+		sourceColumn: cross_device_conversions_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column post_impression_conversions
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c497eb9-7468-47c6-bcba-da1fe53711e1
+		summarizeBy: none
+		sourceColumn: post_impression_conversions
+
+		annotation SummarizationSetBy = User
+
+	column post_click_conversions
+		dataType: string
+		lineageTag: e8cea7a5-f508-4faa-b994-91c303c21b88
+		summarizeBy: none
+		sourceColumn: post_click_conversions
+
+		annotation SummarizationSetBy = Automatic
+
+	column add_to_cart_shared_items_value
+		dataType: string
+		lineageTag: 01cc1732-6acf-42f4-b355-385bc555ee44
+		summarizeBy: none
+		sourceColumn: add_to_cart_shared_items_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_shared_items_value
+		dataType: string
+		lineageTag: 78c0bf75-0056-4014-8522-54ed4cf7551f
+		summarizeBy: none
+		sourceColumn: purchase_shared_items_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column view_content_shared_items_value
+		dataType: string
+		lineageTag: 7c9cf769-0e59-4287-bfac-0bf44a3daee5
+		summarizeBy: none
+		sourceColumn: view_content_shared_items_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column post_click_revenue
+		dataType: string
+		lineageTag: eab448c8-2bb6-490a-9be8-1ca4de78d2a9
+		summarizeBy: none
+		sourceColumn: post_click_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column post_impression_revenue
+		dataType: string
+		lineageTag: 9a99444f-009e-43d8-b967-f8d17c906a22
+		summarizeBy: none
+		sourceColumn: post_impression_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_estimated_ad_recall_rate
+		dataType: string
+		lineageTag: bd7544d6-50ef-4081-8812-92ae8a1b190c
+		summarizeBy: none
+		sourceColumn: meta_estimated_ad_recall_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_estimated_ad_recallers
+		dataType: string
+		lineageTag: 12acc7f4-0b33-4305-b84c-eeec6712b3a8
+		summarizeBy: none
+		sourceColumn: meta_estimated_ad_recallers
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_actions
+		dataType: int64
+		formatString: 0
+		lineageTag: 3766d94d-c334-4918-a924-565f2f493979
+		summarizeBy: sum
+		sourceColumn: meta_actions
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_partner_clicks_lf
+		dataType: int64
+		formatString: 0
+		lineageTag: 564ac439-91e3-4a4d-90e9-8605554c4c1a
+		summarizeBy: sum
+		sourceColumn: meta_partner_clicks_lf
+
+		annotation SummarizationSetBy = Automatic
+
+	column quality_views
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c01e660-3d59-427c-a6a6-a067cb873f6d
+		summarizeBy: sum
+		sourceColumn: quality_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column amc_campaign_budget_amount
+		dataType: string
+		lineageTag: 897937d8-7fa5-43cd-a7d3-a14785f512bc
+		summarizeBy: none
+		sourceColumn: amc_campaign_budget_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column amc_line_item_budget_amount
+		dataType: string
+		lineageTag: a12dd079-e3a3-4970-a501-0413e3cba05d
+		summarizeBy: none
+		sourceColumn: amc_line_item_budget_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column amc_product_sales
+		dataType: string
+		lineageTag: 3b16fa8a-e540-430d-8363-ab63d4c43ab6
+		summarizeBy: none
+		sourceColumn: amc_product_sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column amc_detail_page_view_views
+		dataType: string
+		lineageTag: cd8356da-0956-4f67-8df0-7523454b31d1
+		summarizeBy: none
+		sourceColumn: amc_detail_page_view_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column amc_total_detail_page_view
+		dataType: string
+		lineageTag: 65689a7d-b08f-456c-a882-a14f2fcb44e1
+		summarizeBy: none
+		sourceColumn: amc_total_detail_page_view
+
+		annotation SummarizationSetBy = Automatic
+
+	column amc_total_detail_page_view_clicks
+		dataType: string
+		lineageTag: 21d374db-8cec-4645-ac06-ea24122792d9
+		summarizeBy: none
+		sourceColumn: amc_total_detail_page_view_clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column amc_total_detail_page_view_views
+		dataType: string
+		lineageTag: b9eb4354-d150-485d-9786-160a0a756d8d
+		summarizeBy: none
+		sourceColumn: amc_total_detail_page_view_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column amc_total_units_sold
+		dataType: string
+		lineageTag: f4ad2968-8669-44d2-873b-f5b9a12d5f8c
+		summarizeBy: none
+		sourceColumn: amc_total_units_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column cm360_active_view_viewable_impressions
+		dataType: int64
+		formatString: 0
+		lineageTag: f761904b-5f3b-4a5d-b8af-d4379ee1942b
+		summarizeBy: sum
+		sourceColumn: cm360_active_view_viewable_impressions
+
+		annotation SummarizationSetBy = Automatic
+
+	column cm360_clicks
+		dataType: int64
+		formatString: 0
+		lineageTag: 905d5fdb-3500-4aa1-a194-26a3b0194153
+		summarizeBy: sum
+		sourceColumn: cm360_clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column cm360_media_cost
+		dataType: int64
+		formatString: 0
+		lineageTag: df7b186c-ff9e-4a32-8b53-7cc5bd740e05
+		summarizeBy: sum
+		sourceColumn: cm360_media_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column cm360_rich_media_impressions
+		dataType: int64
+		formatString: 0
+		lineageTag: 54688cd0-084c-4958-92c9-aa9619a710b4
+		summarizeBy: sum
+		sourceColumn: cm360_rich_media_impressions
+
+		annotation SummarizationSetBy = Automatic
+
+	column cm360_video_skips
+		dataType: int64
+		formatString: 0
+		lineageTag: 42545c38-436c-4684-b15f-07745e36e78c
+		summarizeBy: sum
+		sourceColumn: cm360_video_skips
+
+		annotation SummarizationSetBy = Automatic
+
+	column cm360_video_views
+		dataType: int64
+		formatString: 0
+		lineageTag: b39a562c-13e1-4db7-af07-ad215468a192
+		summarizeBy: sum
+		sourceColumn: cm360_video_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_2s_views
+		dataType: int64
+		formatString: 0
+		lineageTag: 137ccfdd-54be-49bf-ab7d-027ab9ac3d35
+		summarizeBy: sum
+		sourceColumn: meta_2s_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_30s_views
+		dataType: int64
+		formatString: 0
+		lineageTag: c05cd692-640c-4bb9-b34f-7a78de5dcdb6
+		summarizeBy: sum
+		sourceColumn: meta_30s_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_3s_dwell
+		dataType: int64
+		formatString: 0
+		lineageTag: ff611ec4-c802-41da-b467-1ef82e0b1920
+		summarizeBy: sum
+		sourceColumn: meta_3s_dwell
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_3s_views
+		dataType: int64
+		formatString: 0
+		lineageTag: 832f2c6d-7ee7-40e1-b4d3-5bc16dd7b730
+		summarizeBy: sum
+		sourceColumn: meta_3s_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_landing_pageviews
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f948688-a880-4487-82db-58f3255abbf2
+		summarizeBy: sum
+		sourceColumn: meta_landing_pageviews
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_outbound_clicks
+		dataType: int64
+		formatString: 0
+		lineageTag: 339b3d83-28a0-42e1-b7f1-00b0a329a64f
+		summarizeBy: sum
+		sourceColumn: meta_outbound_clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_post_comments
+		dataType: int64
+		formatString: 0
+		lineageTag: ec563927-31ed-4bae-92ee-71ef36e47114
+		summarizeBy: sum
+		sourceColumn: meta_post_comments
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_post_engagements
+		dataType: int64
+		formatString: 0
+		lineageTag: 2fbe0f15-140b-42c6-b923-053bef39bf09
+		summarizeBy: sum
+		sourceColumn: meta_post_engagements
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_post_responses
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c795c86-cade-4cf5-be39-2fea4c395e39
+		summarizeBy: sum
+		sourceColumn: meta_post_responses
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_post_shares
+		dataType: int64
+		formatString: 0
+		lineageTag: 151b0922-1611-4b8f-9d49-9ba254a81229
+		summarizeBy: sum
+		sourceColumn: meta_post_shares
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_thruplay_15s_views
+		dataType: int64
+		formatString: 0
+		lineageTag: 32397db6-afbb-40e1-9516-1ec386aa2ba0
+		summarizeBy: sum
+		sourceColumn: meta_thruplay_15s_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_total_clicks
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e4eadbd-7bc1-42b6-ace4-533ca82ed3a5
+		summarizeBy: sum
+		sourceColumn: meta_total_clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_unique_video_views
+		dataType: int64
+		formatString: 0
+		lineageTag: 26402a3e-ac11-4356-949b-fb12ec8e24ea
+		summarizeBy: sum
+		sourceColumn: meta_unique_video_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_video_completions_95_percent
+		dataType: int64
+		formatString: 0
+		lineageTag: 56c88632-18de-4336-a332-0c7c70bc3f9b
+		summarizeBy: none
+		sourceColumn: meta_video_completions_95_percent
+
+		annotation SummarizationSetBy = User
+
+	column meta_watch_at_home
+		dataType: int64
+		formatString: 0
+		lineageTag: 160fa33e-d6e9-4401-8d99-abd096fba4b8
+		summarizeBy: sum
+		sourceColumn: meta_watch_at_home
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_website_checkouts
+		dataType: int64
+		formatString: 0
+		lineageTag: 4236a428-a89a-4289-af4a-fbfa699f237d
+		summarizeBy: sum
+		sourceColumn: meta_website_checkouts
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_website_content_views
+		dataType: int64
+		formatString: 0
+		lineageTag: 3965ddae-5727-473a-ba35-43237e69b58e
+		summarizeBy: sum
+		sourceColumn: meta_website_content_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_engagements
+		dataType: int64
+		formatString: 0
+		lineageTag: f8ee07ef-6217-4b36-aa23-1514b41b9e5c
+		summarizeBy: sum
+		sourceColumn: meta_engagements
+
+		annotation SummarizationSetBy = Automatic
+
+	column googleads_3s_views
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f5a3127-2483-4e73-a783-5921d8195c26
+		summarizeBy: sum
+		sourceColumn: googleads_3s_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column googleads_bumper_6s_views
+		dataType: int64
+		formatString: 0
+		lineageTag: a326e5df-40f5-4645-bbe1-5127ed00cb98
+		summarizeBy: sum
+		sourceColumn: googleads_bumper_6s_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column googleads_clicks
+		dataType: int64
+		formatString: 0
+		lineageTag: d77d4bf2-1320-4df3-9603-68f2bdf00c25
+		summarizeBy: sum
+		sourceColumn: googleads_clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column googleads_engagements
+		dataType: int64
+		formatString: 0
+		lineageTag: e011b831-c632-4d91-b43f-7233446c92f2
+		summarizeBy: sum
+		sourceColumn: googleads_engagements
+
+		annotation SummarizationSetBy = Automatic
+
+	column googleads_video_views
+		dataType: int64
+		formatString: 0
+		lineageTag: 125e4153-38a1-4e38-810e-c8c1032c9485
+		summarizeBy: sum
+		sourceColumn: googleads_video_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column dv360_media_cost
+		dataType: int64
+		formatString: 0
+		lineageTag: 318db3c2-eeb5-41d6-aef3-f93fb251906f
+		summarizeBy: sum
+		sourceColumn: dv360_media_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column dv360_trueview_views
+		dataType: int64
+		formatString: 0
+		lineageTag: bee82595-544b-4898-8c05-b908fb5a8ab6
+		summarizeBy: sum
+		sourceColumn: dv360_trueview_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column dv360_earned_views
+		dataType: int64
+		formatString: 0
+		lineageTag: ab67590d-f246-414a-9186-5b156451b287
+		summarizeBy: sum
+		sourceColumn: dv360_earned_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column dv360_clicks
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c6ae1f8-4187-44de-ac92-4adbd19e4e0d
+		summarizeBy: sum
+		sourceColumn: dv360_clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column dv360_post_click_conversions
+		dataType: int64
+		formatString: 0
+		lineageTag: 69eaa5d1-ad47-4931-9065-126e580f15ce
+		summarizeBy: sum
+		sourceColumn: dv360_post_click_conversions
+
+		annotation SummarizationSetBy = Automatic
+
+	column dv360_post_view_conversions
+		dataType: int64
+		formatString: 0
+		lineageTag: cb397df0-dd0a-4a72-b5f5-7bca02d6c7de
+		summarizeBy: sum
+		sourceColumn: dv360_post_view_conversions
+
+		annotation SummarizationSetBy = Automatic
+
+	column dv360_total_conversions
+		dataType: int64
+		formatString: 0
+		lineageTag: 658c721a-7aba-45f5-b98a-7c7c72094cf8
+		summarizeBy: sum
+		sourceColumn: dv360_total_conversions
+
+		annotation SummarizationSetBy = Automatic
+
+	column dv360_viewable_impressions
+		dataType: int64
+		formatString: 0
+		lineageTag: b8ae7dcd-7722-454a-a959-70febc37e2c0
+		summarizeBy: sum
+		sourceColumn: dv360_viewable_impressions
+
+		annotation SummarizationSetBy = Automatic
+
+	column dv360_measurable_impressions
+		dataType: int64
+		formatString: 0
+		lineageTag: e1d42c1e-ac96-4bee-8199-360c618d8c98
+		summarizeBy: sum
+		sourceColumn: dv360_measurable_impressions
+
+		annotation SummarizationSetBy = Automatic
+
+	column tiktok_2s_views
+		dataType: int64
+		formatString: 0
+		lineageTag: 81506660-7ff0-4f0d-8b7d-d0d527811a6d
+		summarizeBy: sum
+		sourceColumn: tiktok_2s_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column tiktok_6s_views
+		dataType: int64
+		formatString: 0
+		lineageTag: 6cb3608f-afad-4f85-89a6-2617d57b91f5
+		summarizeBy: sum
+		sourceColumn: tiktok_6s_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column tiktok_likes
+		dataType: int64
+		formatString: 0
+		lineageTag: f749141f-44fc-4a33-ad37-1d550b694366
+		summarizeBy: sum
+		sourceColumn: tiktok_likes
+
+		annotation SummarizationSetBy = Automatic
+
+	column tiktok_music_clicks
+		dataType: int64
+		formatString: 0
+		lineageTag: 43d9e9c2-f2ac-4bf6-8bb5-a18ff1e07ba7
+		summarizeBy: sum
+		sourceColumn: tiktok_music_clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column tiktok_clicks
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c08047b-51fe-49ab-9b02-3e8732093fb0
+		summarizeBy: sum
+		sourceColumn: tiktok_clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column tiktok_paid_comments
+		dataType: int64
+		formatString: 0
+		lineageTag: 46a2c479-3d4d-4d49-b324-7b3873c81821
+		summarizeBy: sum
+		sourceColumn: tiktok_paid_comments
+
+		annotation SummarizationSetBy = Automatic
+
+	column tiktok_paid_followers
+		dataType: int64
+		formatString: 0
+		lineageTag: cbb0e8fa-cd1d-4b13-bc26-df5498d32555
+		summarizeBy: sum
+		sourceColumn: tiktok_paid_followers
+
+		annotation SummarizationSetBy = Automatic
+
+	column tiktok_paid_shares
+		dataType: int64
+		formatString: 0
+		lineageTag: d12db7de-bdbf-4102-9e8f-ecb8c1fc8bf4
+		summarizeBy: sum
+		sourceColumn: tiktok_paid_shares
+
+		annotation SummarizationSetBy = Automatic
+
+	column tiktok_profile_visits
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d4f3ae1-74c4-4013-81c6-af5ef9a7da01
+		summarizeBy: sum
+		sourceColumn: tiktok_profile_visits
+
+		annotation SummarizationSetBy = Automatic
+
+	column tiktok_video_average_watch_time_per_person
+		dataType: int64
+		formatString: 0
+		lineageTag: f0430eff-06bf-4b6a-be31-949d989ce897
+		summarizeBy: sum
+		sourceColumn: tiktok_video_average_watch_time_per_person
+
+		annotation SummarizationSetBy = Automatic
+
+	column tiktok_video_average_watch_time_per_video_view
+		dataType: int64
+		formatString: 0
+		lineageTag: ab878687-2cd2-4fd3-8857-8ed38da14694
+		summarizeBy: sum
+		sourceColumn: tiktok_video_average_watch_time_per_video_view
+
+		annotation SummarizationSetBy = Automatic
+
+	column tiktok_video_views
+		dataType: int64
+		formatString: 0
+		lineageTag: 444891f8-40f1-44eb-9ad8-18f218b7d45a
+		summarizeBy: sum
+		sourceColumn: tiktok_video_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column tiktok_engagements
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fedaf44-ca1e-4388-8bc4-8d7f82dd43d8
+		summarizeBy: sum
+		sourceColumn: tiktok_engagements
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country_Name =
+			
+			SWITCH(
+			TRUE(),
+			UPPER(alpha_standard_combined_yt[country_code]) = "UK", "United Kingdom",
+			UPPER(alpha_standard_combined_yt[country_code]) = "FR", "France",
+			UPPER(alpha_standard_combined_yt[country_code]) = "DE", "Germany",
+			UPPER(alpha_standard_combined_yt[country_code]) = "BR", "Brazil",
+			UPPER(alpha_standard_combined_yt[country_code]) = "AU", "Australia",
+			UPPER(alpha_standard_combined_yt[country_code]) = "MX", "Mexico",
+			UPPER(alpha_standard_combined_yt[country_code]) = "SE", "Sweden",
+			UPPER(alpha_standard_combined_yt[country_code]) = "IE", "Ireland",
+			UPPER(alpha_standard_combined_yt[country_code]) = "NO", "Norway",
+			UPPER(alpha_standard_combined_yt[country_code]) = "FI", "Finland",
+			UPPER(alpha_standard_combined_yt[country_code]) = "DK", "Denmark",
+			UPPER(alpha_standard_combined_yt[country_code]) = "NZ", "New Zealand",
+			UPPER(alpha_standard_combined_yt[country_code]) = "NL", "Netherlands",
+			UPPER(alpha_standard_combined_yt[country_code]) = "CH", "Switzerland",
+			UPPER(alpha_standard_combined_yt[country_code]) = "IT", "Italy",
+			UPPER(alpha_standard_combined_yt[country_code]) = "ES", "Spain",
+			UPPER(alpha_standard_combined_yt[country_code]) = "PL", "Poland",
+			UPPER(alpha_standard_combined_yt[country_code]) = "CH-DE", "Switzerland (German)",
+			UPPER(alpha_standard_combined_yt[country_code]) = "BE-NL", "Belgium (Dutch)",
+			UPPER(alpha_standard_combined_yt[country_code]) = "BE-FR", "Belgium (French)",
+			UPPER(alpha_standard_combined_yt[country_code])  -- valor por defecto
+			)
+		lineageTag: 04f691fe-5dee-4f2b-84af-3665b1caa536
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column formatted_date = ```
+			
+			FORMAT(alpha_standard_combined_yt[event_date], "yyyy MMM dd") 
+			& " " & 
+			LEFT(FORMAT('alpha_standard_combined_yt'[event_date], "ddd"), 2)
+			```
+		dataType: string
+		lineageTag: fe034d27-e8ba-405d-a9ea-3074eafdafb5
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_name_cleaned = ```
+			
+			COALESCE('alpha_standard_combined_yt'[client_product__fds], "") 
+			& " - " & 
+			COALESCE('alpha_standard_combined_yt'[comms_objective__fds], "") 
+			& " - " & 
+			COALESCE('alpha_standard_combined_yt'[buy_type__fds], "")
+			```
+		lineageTag: 70abf428-76fa-48d0-8d0c-6c27d8927556
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column placement_name_cleaned = ```
+			
+			COALESCE('alpha_standard_combined_yt'[ad_type__adt], "") 
+			& " - " & 
+			COALESCE('alpha_standard_combined_yt'[age_demo__dem], "") 
+			& " - " & 
+			COALESCE('alpha_standard_combined_yt'[targeting_type__tar], "")
+			```
+		lineageTag: 3ca07fce-110c-4876-b49a-609d9a59b32e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition alpha_standard_combined_yt = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents("C:\Users\davidg-cg\Downloads\bq-results-20251104-221805-1762294695656.csv"),[Delimiter=",", Columns=200, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"platform", type text}, {"insertion_timestamp", type text}, {"source_advertiser_name", type text}, {"source_campaign_name", type text}, {"source_conversion_name", type text}, {"source_creative_name", type text}, {"source_media_buy_name", type text}, {"source_site_name", type text}, {"source_advertiser_id", Int64.Type}, {"source_campaign_id", Int64.Type}, {"source_media_buy_id", type text}, {"source_creative_id", type text}, {"source_video_id", type text}, {"source_site_id", type text}, {"source_device_id", type text}, {"source_currency", type text}, {"source_exchange_id", type text}, {"source_platform_attributes_id", type text}, {"source_platform_id", type text}, {"source_campaign_type", type text}, {"source_campaign_budget", type text}, {"source_conversion_category", type text}, {"source_creative_text_uri", type text}, {"source_creative_format", type text}, {"source_creative_object_type", type text}, {"source_creative_concept", type text}, {"source_device_category", type text}, {"source_media_buy_type", type text}, {"source_media_buy_format", type text}, {"source_media_buy_cost_model", type text}, {"source_media_buy_budget", type text}, {"source_medium", type text}, {"source_publisher_platform", type text}, {"source_device_platform", type text}, {"source_platform_position", type text}, {"table_source", type text}, {"audience_grouping__aug", type text}, {"social_platform__spl", type text}, {"imdb_id", type text}, {"country_code", type text}, {"sub_phase__cam", type text}, {"client_product__fds", type text}, {"comms_objective__fds", type text}, {"buy_type__fds", type text}, {"ad_type__adt", type text}, {"targeting_type__tar", type text}, {"inventory_source__dsc", type text}, {"video_length__dur", Int64.Type}, {"asset_size__siz", type text}, {"destination__des", type text}, {"phase__win", type text}, {"targeting_class__tcl", type text}, {"site_name__stn", type text}, {"optimisation_type__opt", type text}, {"audience_description__trn", type text}, {"creative_type__crt", type text}, {"cost_method__cmd", type text}, {"age_demo__dem", type text}, {"creative_name__crn", type text}, {"unique_identifier_key", type text}, {"ad_identifier_join_key", type text}, {"is_direct_buy", type text}, {"title_name", type text}, {"magic_genre_1_mde", type text}, {"imdb_genre_1_mde", type text}, {"imdb_genre_2_mde", type text}, {"platform_cleaned", type text}, {"platform_consumer_cleaned", type text}, {"event_date", type date}, {"impressions", Int64.Type}, {"impressions_viewable", type text}, {"impressions_measurable", type text}, {"impressions_analyzed", type text}, {"frequency", type text}, {"earned_impressions", type text}, {"qualified_impressions", type text}, {"clicks", Int64.Type}, {"inline_link_clicks", type text}, {"outbound_clicks", type text}, {"display_time", type text}, {"app_installs", type text}, {"paid_saves", type text}, {"earned_saves", type text}, {"earned_clicks", type text}, {"url_clicks", type text}, {"app_clicks", type text}, {"engagements", Int64.Type}, {"billed_engagements", type text}, {"media_engagements", type text}, {"card_engagements", type text}, {"engagements_viral", type text}, {"redeems", type text}, {"registrations", type text}, {"add_to_cart_shared_items", type text}, {"purchase_shared_items", type text}, {"view_content_shared_items", type text}, {"impressions_booked", type text}, {"clicks_booked", type text}, {"costs_booked", type text}, {"impressions_viewable_booked", type text}, {"video_completions_25_perc", Int64.Type}, {"video_completions_50_perc", Int64.Type}, {"video_completions_75_perc", Int64.Type}, {"video_completions", Int64.Type}, {"video_views", Int64.Type}, {"video_views_2_seconds", type text}, {"video_views_6_seconds", type text}, {"video_starts", Int64.Type}, {"video_pauses", type text}, {"video_mutes", type text}, {"video_unmutes", type text}, {"average_video_duration", type text}, {"full_screen_video_plays", type text}, {"video_thruplay", Int64.Type}, {"social_follows", type text}, {"social_post_comments", type text}, {"social_post_likes", type text}, {"social_post_shares", type text}, {"spend", type number}, {"revenue", Int64.Type}, {"conversions", Int64.Type}, {"conversions_value", Int64.Type}, {"purchases", type text}, {"cv_purchased", type text}, {"conversion_id", type text}, {"all_conversions", Int64.Type}, {"all_conversions_value", Int64.Type}, {"cross_device_conversions", Int64.Type}, {"cross_device_conversions_value", type text}, {"post_impression_conversions", Int64.Type}, {"post_click_conversions", type text}, {"add_to_cart_shared_items_value", type text}, {"purchase_shared_items_value", type text}, {"view_content_shared_items_value", type text}, {"post_click_revenue", type text}, {"post_impression_revenue", type text}, {"meta_estimated_ad_recall_rate", type text}, {"meta_estimated_ad_recallers", type text}, {"meta_actions", Int64.Type}, {"meta_partner_clicks_lf", Int64.Type}, {"quality_views", Int64.Type}, {"amc_campaign_budget_amount", type text}, {"amc_line_item_budget_amount", type text}, {"amc_product_sales", type text}, {"amc_detail_page_view_views", type text}, {"amc_total_detail_page_view", type text}, {"amc_total_detail_page_view_clicks", type text}, {"amc_total_detail_page_view_views", type text}, {"amc_total_units_sold", type text}, {"cm360_active_view_viewable_impressions", Int64.Type}, {"cm360_clicks", Int64.Type}, {"cm360_media_cost", Int64.Type}, {"cm360_rich_media_impressions", Int64.Type}, {"cm360_video_skips", Int64.Type}, {"cm360_video_views", Int64.Type}, {"meta_2s_views", Int64.Type}, {"meta_30s_views", Int64.Type}, {"meta_3s_dwell", Int64.Type}, {"meta_3s_views", Int64.Type}, {"meta_landing_pageviews", Int64.Type}, {"meta_outbound_clicks", Int64.Type}, {"meta_post_comments", Int64.Type}, {"meta_post_engagements", Int64.Type}, {"meta_post_responses", Int64.Type}, {"meta_post_shares", Int64.Type}, {"meta_thruplay_15s_views", Int64.Type}, {"meta_total_clicks", Int64.Type}, {"meta_unique_video_views", Int64.Type}, {"meta_video_completions_95_percent", Int64.Type}, {"meta_watch_at_home", Int64.Type}, {"meta_website_checkouts", Int64.Type}, {"meta_website_content_views", Int64.Type}, {"meta_engagements", Int64.Type}, {"googleads_3s_views", Int64.Type}, {"googleads_bumper_6s_views", Int64.Type}, {"googleads_clicks", Int64.Type}, {"googleads_engagements", Int64.Type}, {"googleads_video_views", Int64.Type}, {"dv360_media_cost", Int64.Type}, {"dv360_trueview_views", Int64.Type}, {"dv360_earned_views", Int64.Type}, {"dv360_clicks", Int64.Type}, {"dv360_post_click_conversions", Int64.Type}, {"dv360_post_view_conversions", Int64.Type}, {"dv360_total_conversions", Int64.Type}, {"dv360_viewable_impressions", Int64.Type}, {"dv360_measurable_impressions", Int64.Type}, {"tiktok_2s_views", Int64.Type}, {"tiktok_6s_views", Int64.Type}, {"tiktok_likes", Int64.Type}, {"tiktok_music_clicks", Int64.Type}, {"tiktok_clicks", Int64.Type}, {"tiktok_paid_comments", Int64.Type}, {"tiktok_paid_followers", Int64.Type}, {"tiktok_paid_shares", Int64.Type}, {"tiktok_profile_visits", Int64.Type}, {"tiktok_video_average_watch_time_per_person", Int64.Type}, {"tiktok_video_average_watch_time_per_video_view", Int64.Type}, {"tiktok_video_views", Int64.Type}, {"tiktok_engagements", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

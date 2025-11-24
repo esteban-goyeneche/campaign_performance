@@ -1,0 +1,31 @@
+model Model
+	culture: es-CO
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["alpha_standard_combined_yt","alpha_standard_combined_DQ","alpha_mde_age_gender_DQ","alpha_standard_combined","alpha_mde_age_gender"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_9ec4e36c-d549-45b7-9e0c-e12d42eff8ac
+ref table alpha_standard_combined_yt
+ref table LocalDateTable_9f8d7c2b-a446-4ce8-977e-27a7d732b245
+ref table 'YouTube Breakdown Param'
+ref table alpha_standard_combined_DQ
+ref table alpha_mde_age_gender_DQ
+ref table Metrics
+ref table alpha_standard_combined
+ref table LocalDateTable_9cbf13a1-34a6-40ca-bc92-3e3e689e37e6
+ref table LocalDateTable_1995f30f-a2dd-4c2b-a032-2568b5d3e4e8
+ref table alpha_mde_age_gender
+ref table LocalDateTable_3ff5f7ca-032f-4a9a-acf6-d57f1748d2d2
+ref table LocalDateTable_33369da3-0e4c-4afd-b395-f0f2ef50e719
+ref table LocalDateTable_9230e491-c44d-42e2-86c8-8e361aed2a87
+
+ref cultureInfo es-CO
+

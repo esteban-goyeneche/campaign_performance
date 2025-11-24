@@ -1,0 +1,50 @@
+table 'YouTube Breakdown Param'
+	lineageTag: 579de42f-cb40-428d-a104-46fabefa1ad6
+
+	column 'YouTube Breakdown'
+		lineageTag: 90cfbe11-1446-46dc-9a52-d8f305c0bc61
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'YouTube Breakdown Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'YouTube Breakdown Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'YouTube Breakdown Campos'
+		isHidden
+		lineageTag: f67f1b74-23ed-4930-bf76-390946a4f2f5
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'YouTube Breakdown Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'YouTube Breakdown Orden'
+		isHidden
+		formatString: 0
+		lineageTag: d5ed6099-6fa5-4327-8275-6afab3495503
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'YouTube Breakdown Param' = calculated
+		mode: import
+		source =
+				{
+				    ("Placement", NAMEOF('alpha_standard_combined'[placement_name_cleaned]), 0),
+				    ("Ad Type", NAMEOF('alpha_standard_combined'[ad_type__adt]), 1),
+				    ("Creative", NAMEOF('alpha_standard_combined'[creative_name__crn]), 2),
+				    ("Device", NAMEOF('alpha_standard_combined'[source_device_category]), 3)
+				}
+
+	annotation PBI_Id = 0702559e616741dbb484c7393e02297f
+
